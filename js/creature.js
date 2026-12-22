@@ -28,9 +28,9 @@ const TRIAN_DATI={    // trianN.png
   4:{hip:.74,xc:.755,sz:.17}
 };
 const FATINE_DATI={ // fatinaN.png
-  1:{sz:.12},
-  2:{sz:.11},
-  3:{sz:.09}
+  1:{sz:.22},
+  2:{sz:.21},
+  3:{sz:.19}
 };
 
 const hop=[],wk=[],cr=[];
@@ -104,7 +104,7 @@ const PHd={
 function drawC(c){
   const k=cl((t-openT-1.2-c.k*.3)/1.2);if(k<=0)return;
   const s=c.sz*H,q=(c.type==='hop'?.07:.12)*c.sp;let px,py,dir=1,sx=1,sy=1;
-  if(c.type==='wing'){const u=t*c.sp*.5+c.ph;px=W*(.2+.6*((c.k*.37)%1))+Math.sin(u)*W*.14;py=H*(.18+.25*((c.k*.53)%1))+Math.sin(u*2)*H*.06;dir=Math.cos(u)>0?1:-1;if(c.img)sy=1+.12*Math.sin(t*14)}
+  if(c.type==='wing'){const u=t*c.sp*.5+c.ph;px=W*(.2+.6*((c.k*.37)%1))+Math.sin(u)*W*.14;py=H*(.18+.25*((c.k*.53)%1))+Math.sin(u*2)*H*.06;dir=Math.cos(u)>0?1:-1}
   else{const m=(t*q+c.ph)%2,p=m<1?m:2-m;px=W*(.08+.84*p);dir=m<1?1:-1;
     if(c.type==='walk')py=H*.93-Math.abs(Math.sin(t*9+c.ph))*s*.08;
     else{const h=Math.abs(Math.sin(t*2.6+c.ph)),g=1-Math.min(1,h*4);py=H*.91-h*s*1.6;sx=1+.2*g;sy=1-.25*g}}
