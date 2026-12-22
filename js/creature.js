@@ -27,7 +27,11 @@ const TRIAN_DATI={    // trianN.png
   3:{hip:.73,xc:.278,sz:.15},
   4:{hip:.74,xc:.755,sz:.17}
 };
-const FATINE_DATI={}; // fatinaN.png
+const FATINE_DATI={ // fatinaN.png
+  1:{sz:.12},
+  2:{sz:.11},
+  3:{sz:.09}
+};
 
 const hop=[],wk=[],cr=[];
 function nuovoSaltellante(im,num){const d=Object.assign({},MOSTRO_BASE,MOSTRI_DATI[num]);
