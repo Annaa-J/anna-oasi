@@ -5,7 +5,7 @@
 /* SFONDO DELL’OASI – scrivi il NOME del file da usare, preso dalla cartella assets/oasi/
    (oasi1.jpg, oasi2.jpg, oasi3.jpg…). Per provare un altro sfondo cambia solo questa riga,
    per esempio  const SFONDO_OASI='oasi2.jpg';  poi salva e ricarica il sito. */
-const SFONDO_OASI='oasi1.jpg';
+const SFONDO_OASI='oasi2.jpg';
 
 /* Immagini principali (i percorsi partono dalla cartella del sito). */
 const IMG={
