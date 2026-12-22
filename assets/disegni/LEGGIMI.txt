@@ -1,0 +1,1 @@
+Qui metti i tuoi disegni a livelli (PNG con sfondo trasparente). Poi aggiungi una riga in js/configurazione.js, nella lista MY_LAYERS.
