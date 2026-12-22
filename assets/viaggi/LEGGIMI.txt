@@ -1,0 +1,1 @@
+Qui metti le foto dei viaggi (una sottocartella per ogni paese, se vuoi). Poi si collegano alla sezione in js/sezioni/viaggi.js.
