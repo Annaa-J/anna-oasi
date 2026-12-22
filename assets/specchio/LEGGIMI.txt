@@ -1,1 +1,0 @@
-Qui metti le foto della sezione modella. Poi si collegano in js/sezioni/specchio.js.

@@ -1,1 +1,0 @@
-Qui metti il disegno dell’albero di carta. Poi si collega in js/sezioni/scrittura.js.

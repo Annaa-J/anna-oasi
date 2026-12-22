@@ -1,1 +1,0 @@
-Qui metti disegni, dipinti, peluche e ceramiche. Poi si collegano in js/sezioni/arte.js.

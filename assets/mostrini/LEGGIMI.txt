@@ -1,5 +1,0 @@
-NOMI DEI FILE (PNG con sfondo trasparente, numerati senza buchi: 1, 2, 3…):
-  mostro1.png, mostro2.png, ...  = batuffolini che saltellano
-  trian1.png, trian2.png, ...    = triangolini che camminano
-  fatina1.png, fatina2.png, ...  = fatine che volano
-Il sito li trova da solo: basta caricarli qui. Se le gambe non si muovono bene, vedi js/creature.js (apri il sito con #regola in fondo all'indirizzo).
