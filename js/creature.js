@@ -13,7 +13,7 @@
    creatura: quella orizzontale è hip, quella verticale è xc. */
 const DEBUG=location.hash==='#regola';
 const CARTELLA_CREATURE='assets/mostrini/';
-const MOSTRO_BASE={hip:.62,xc:.5,sz:.13}, TRIAN_BASE={hip:.7,xc:.5,sz:.15,dir:1}, FATINA_BASE={sz:.07};
+const MOSTRO_BASE={hip:.62,xc:.5,sz:.13}, TRIAN_BASE={hip:.7,xc:.5,sz:.15,dir:1}, FATINA_BASE={sz:.07,fps:8,blend:.5};
 const MOSTRI_DATI={   // mostroN.png
   1:{hip:.521,xc:.514,sz:.12},
   2:{hip:.672,xc:.574,sz:.125},
@@ -39,7 +39,36 @@ function nuovoSaltellante(im,num){const d=Object.assign({},MOSTRO_BASE,MOSTRI_DA
 function nuovoCamminante(im,num){const d=Object.assign({},TRIAN_BASE,TRIAN_DATI[num]);
   wk.push({walk:1,im,i:num+9,hip:d.hip,xc:d.xc,sz:d.sz,dir:d.dir,x:R(.05,.95),gy:R(.84,.95),v:R(.018,.032),mode:Math.random()<.5?'walk':'rest',tm:R(1,6),ph:R(0,6),g:0,om:1})}
 function nuovaFatina(im,num){const d=Object.assign({},FATINA_BASE,FATINE_DATI[num]);
-  cr.push({type:'wing',k:num,ph:Math.random()*9,sp:R(.6,1),sz:d.sz,img:im})}
+  const c={type:'wing',k:num,ph:Math.random()*9,sp:R(.6,1),sz:d.sz,img:im,frames:[im],fps:d.fps,blend:d.blend};
+  caricaFrames(c,'fatina',num);cr.push(c)}
+/* carica gli altri disegni della stessa fatina: fatina2_2.png, fatina2_3.png… (si ferma al primo che manca) */
+function caricaFrames(c,prefisso,num){
+  let q=2;
+  (function prossimo(){
+    if(q>12)return;
+    const f=new Image();
+    f.onload=()=>{c.frames.push(f);q++;prossimo()};
+    f.onerror=()=>{};
+    f.src=CARTELLA_CREATURE+prefisso+num+'_'+q+'.png';
+  })();
+}
+/* mescola due disegni: k=0 mostra solo a, k=1 solo b (dissolvenza vera, non si "scurisce" a metà) */
+const fc=document.createElement('canvas'),fx=fc.getContext('2d');
+function mescola(a,b,k){
+  const sc2=Math.min(1,480/Math.max(a.width,a.height));
+  fc.width=Math.round(a.width*sc2);fc.height=Math.round(a.height*sc2);
+  fx.globalCompositeOperation='lighter';
+  fx.globalAlpha=1-k;fx.drawImage(a,0,0,fc.width,fc.height);
+  fx.globalAlpha=k;fx.drawImage(b,0,0,fc.width,fc.height);
+  return fc;
+}
+/* sceglie il disegno da mostrare ora: i frame vanno avanti e poi indietro (1,2,3,4,3,2,1…) */
+function quadroFatina(c){
+  const fr=c.frames.filter(f=>f.naturalWidth);if(fr.length<2)return c.img;
+  const N=fr.length,L=2*N-2,p=((t*c.fps+c.ph)%L+L)%L,st=Math.floor(p),f=p-st,
+    idx=q=>q<N?q:L-q,k=c.blend>0?cl((f-(1-c.blend))/c.blend):0;
+  return k>0?mescola(fr[idx(st)],fr[idx((st+1)%L)],k):fr[idx(st)];
+}
 function mk(type,src,sz,k){const c={type,k,ph:Math.random()*9,sp:R(.6,1),sz};if(src){c.img=new Image();c.img.src=src}cr.push(c)}
 /* carica mostro1.png, mostro2.png… finché ne trova (si ferma al primo che manca) */
 function caricaSerie(prefisso,aggiungi,fine){
@@ -109,7 +138,7 @@ function drawC(c){
     if(c.type==='walk')py=H*.93-Math.abs(Math.sin(t*9+c.ph))*s*.08;
     else{const h=Math.abs(Math.sin(t*2.6+c.ph)),g=1-Math.min(1,h*4);py=H*.91-h*s*1.6;sx=1+.2*g;sy=1-.25*g}}
   x.save();x.globalAlpha=k;x.translate(px+mx*44*D,py+my*26*D);x.scale(dir*sx,sy);
-  if(c.img&&c.img.naturalWidth){const w=s*c.img.width/c.img.height;x.drawImage(c.img,-w/2,-s,w,s)}else PHd[c.type](x,s,t,c);
+  if(c.img&&c.img.naturalWidth){const im=quadroFatina(c),w=s*im.width/im.height;x.drawImage(im,-w/2,-s,w,s)}else PHd[c.type](x,s,t,c);
   x.restore();
 }
 
