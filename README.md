@@ -1,49 +1,61 @@
 # Il sito di Anna – oasi
 
-Sito interattivo (treno → oasi). Tutto il codice è in file piccoli e ordinati; le immagini sono file veri nella cartella `assets/` (niente più immagini incollate dentro al codice).
+Sito interattivo: si parte dal finestrino di un treno in corsa, si sceglie dove scendere e si arriva in un'oasi abitata da piccole creature. Tutto il codice è in file piccoli e ordinati; le immagini sono file veri nella cartella `assets/` (niente è incollato dentro al codice).
+
+## Cosa fa il sito
+
+- **Il treno** – la foto del finestrino: cornice e vetro (graffi e riflessi) restano fissi, il paesaggio scorre da sinistra a destra in loop. Si sceglie la fermata: *L'oasi* (tutto insieme) oppure direttamente una sezione.
+- **La discesa** – zoom che taglia la cornice, poi l'oasi appare in dissolvenza dietro il vetro mentre il treno rallenta e si ferma. Con *Risali sul treno* si torna indietro (dissolvenza inversa, poi lo zoom si allarga fino a rivedere la cornice).
+- **L'oasi** – sfondo fotografico, puntini di luce, disegni a livelli che si dispiegano come carta (`MY_LAYERS`), icone luminose che aprono le sezioni.
+- **Il cursore** – un'aureola di luce che segue il mouse e crea onde che deformano lo sfondo (non le creature, che stanno su uno schermo separato). Le onde nascono piccole, si allargano un poco e si dissolvono.
+- **Le creature** – tutte indipendenti: batuffolini che saltellano (le gambe si muovono), triangolini che camminano, fatine che volano lentamente con un leggero effetto di profondità (si allontanano e tornano). Le fatine possono avere più disegni che si alternano con dissolvenza.
+- **Le sezioni** – *L'albero di carta* (scrittura: quattro rami, toccando un ramo la vista si avvicina e compaiono i titoli, che aprono il tuo sito di scrittura), *Lo specchio* (modella), *Arte*, *Viaggi*, *Fusione nucleare* (da costruire).
+- **Lingua** – interruttore ITA / ENG in alto a destra.
 
 ## Struttura
 
 ```
-index.html                  la pagina (non serve toccarla, tranne per aggiungere una nuova sezione)
+index.html                  la pagina (si tocca solo per aggiungere una nuova sezione)
 css/stile.css               colori, pulsanti, finestre di carta
 js/
-  configurazione.js         immagini principali + I TUOI DISEGNI A LIVELLI (MY_LAYERS)
+  configurazione.js         sfondo dell'oasi (SFONDO_OASI), immagini principali, I TUOI DISEGNI A LIVELLI (MY_LAYERS)
   lingue.js                 testi generali ITA / ENG
-  nucleo.js                 base tecnica (schermo, variabili)
-  onde.js, puntatore.js     cursore: aureola di luce e onde
+  nucleo.js                 base tecnica (schermi, variabili)
+  onde.js, puntatore.js     cursore: aureola di luce e onde (dimensione e durata delle onde sono in onde.js)
   treno.js                  scena del finestrino (vetro fisso + paesaggio che scorre)
-  oasi.js                   sfondo dell’oasi, disegni che si dispiegano, puntini di luce
+  oasi.js                   sfondo dell'oasi, disegni che si dispiegano, puntini di luce
   creature.js               batuffolini, triangolini, fatine
   sezioni/
     registro.js             elenco delle sezioni
-    scrittura.js            L’albero di carta
+    scrittura.js            L'albero di carta
     specchio.js             Lo specchio (modella)
     arte.js                 Arte
     viaggi.js               Viaggi
     fusione.js              Fusione nucleare (da costruire)
-  interfaccia.js            fermate del treno, icone, finestre, lingua
-  principale.js             tempi del viaggio e ciclo di disegno (caricato per ultimo)
+  interfaccia.js            fermate, icone, finestre, lingua, scendere e risalire
+  principale.js             tempi del viaggio (treno <-> oasi) e ciclo di disegno (caricato per ultimo)
 assets/
-  train/                    finestrino e vetro (la foto e i suoi strati)
-  oasi/                     sfondi dell’oasi: oasi1.jpg, oasi2.jpg… (si sceglie in js/configurazione.js)
-  creature/                 mostro1.png…  trian1.png…  fatina1.png…
-  disegni/ specchio/ arte/ viaggi/ scrittura/    cartelle per i tuoi file
+  train/                    finestrino: la foto, il paesaggio che scorre, i riflessi fissi, la maschera del vetro
+  oasi/                     sfondi dell'oasi: oasi1.jpg, oasi2.jpg, ...
+  mostrini/                 mostro1.png...  trian1.png...  fatina1.png...  (e i disegni extra delle fatine)
+  disegni/ specchio/ arte/ viaggi/ scrittura/     cartelle per i tuoi file
 ```
 
 ## Come aggiungere le tue cose
 
-**Sfondo dell’oasi** – metti i file in `assets/oasi/` (`oasi1.jpg`, `oasi2.jpg`, …) e in `js/configurazione.js` cambia la riga `const SFONDO_OASI='oasi1.jpg';` con il nome del file che vuoi usare.
+**Sfondo dell'oasi** – metti i file in `assets/oasi/` (`oasi1.jpg`, `oasi2.jpg`, ...) e in `js/configurazione.js` cambia la riga `const SFONDO_OASI='oasi1.jpg';` con il nome del file da usare.
 
-**Creature** – carica in `assets/mostrini/` PNG con sfondo trasparente, con questi nomi (numerati di seguito, senza buchi):
+**Creature** – in `assets/mostrini/`, PNG con sfondo trasparente, numerati di seguito senza buchi:
 
-- `mostro1.png`, `mostro2.png`, … batuffolini che saltellano
-- `trian1.png`, `trian2.png`, … triangolini che camminano
-- `fatina1.png`, `fatina2.png`, … fatine che volano
+- `mostro1.png`, `mostro2.png`, ... batuffolini che saltellano
+- `trian1.png`, `trian2.png`, ... triangolini che camminano
+- `fatina1.png`, `fatina2.png`, ... fatine che volano
 
-Il sito li trova da solo. Se le gambe non si muovono bene, apri il sito con `#regola` in fondo all’indirizzo: vedi due linee verdi su ogni creatura (orizzontale = dove iniziano le gambe, verticale = dove si dividono) e correggi i numeri nelle tabelle in `js/creature.js`.
+Il sito li trova da solo. In `js/creature.js` ci sono le tabelle (`MOSTRI_DATI`, `TRIAN_DATI`, `FATINE_DATI`) con `sz` (grandezza), `hip` (da che altezza partono le gambe), `xc` (dove si dividono le gambe), `dir` (direzione dei triangolini). Per vedere le linee guida delle gambe apri il sito con `#regola` in fondo all'indirizzo (le due linee verdi su ogni creatura).
 
-**Disegni a livelli** (si dispiegano come carta) – metti il PNG in `assets/disegni/` e aggiungi una riga in `js/configurazione.js`, nella lista `MY_LAYERS`:
+**Fatine con più disegni (ali che si muovono)** – oltre a `fatina2.png` aggiungi `fatina2_2.png`, `fatina2_3.png`, `fatina2_4.png`, ... (stessa tela, corpo nello stesso punto, cambiano solo ali/braccia/gambe). Vengono mostrati avanti e indietro (1, 2, 3, 4, 3, 2...) con dissolvenza. In `FATINA_BASE` (o in `FATINE_DATI` per una sola fatina) si regolano `fps` (quanti disegni al secondo) e `blend` (0 = cambio netto, 1 = sempre in dissolvenza).
+
+**Disegni a livelli** (si dispiegano come carta) – PNG in `assets/disegni/` e una riga in `MY_LAYERS` (`js/configurazione.js`):
 
 ```js
 {src:'assets/disegni/fiore.png', x:.3, y:.9, hh:.3, depth:40, dl:.4},
@@ -51,11 +63,27 @@ Il sito li trova da solo. Se le gambe non si muovono bene, apri il sito con `#re
 
 **Una nuova sezione** – copia uno dei file in `js/sezioni/`, cambia i dati e aggiungi la sua riga `<script>` in `index.html` prima di `interfaccia.js`.
 
+## Cose da ritoccare facilmente
+
+| Cosa | Dove |
+| --- | --- |
+| grandezza e durata delle onde | `js/onde.js`, riga con `f=g*.133*s` (raggio) e `exp(-g*1.1)` (dissolvenza) |
+| onda del click | `js/puntatore.js`, il numero in `ripple(mu[0],mu[1],1.0)` |
+| durata dissolvenza treno/oasi e zoom | `js/principale.js`, funzione `TS` (i secondi) |
+| altezza delle fatine, profondità | `js/creature.js`, funzione `drawC`, riga con `if(c.type==='wing')` |
+| velocità del paesaggio dal treno | `js/principale.js`, `scr+=dt*T.sp*70` (70 = velocità) |
+
 ## Pubblicare
 
-1. Su GitHub apri il repository e clicca *Add file → Upload files*; trascina TUTTO il contenuto di questa cartella (anche `css`, `js`, `assets`, `.nojekyll`) e conferma con *Commit changes*. `index.html` si sostituisce da solo.
+1. Su GitHub apri il repository e clicca *Add file → Upload files*; trascina TUTTO il contenuto della cartella decompressa (anche `css`, `js`, `assets`, `.nojekyll`) e conferma con *Commit changes*. I file con lo stesso nome vengono sostituiti.
 2. Aspetta uno o due minuti e ricarica il sito (Ctrl+Maiusc+R).
+
+Se il sito mostra un messaggio sui file mancanti, nel repository mancano le cartelle `css`, `js` o `assets`. Per capire cosa non si carica: F12 → scheda *Console*.
 
 ## Provarlo sul tuo computer
 
 Non aprire `index.html` con un doppio clic: i browser bloccano le immagini. Apri un terminale nella cartella e scrivi `python3 -m http.server`, poi vai su `http://localhost:8000`. Oppure prova direttamente online dopo averlo caricato.
+
+## Crediti
+
+La foto del finestrino del treno è di @khvost.art: per la pubblicazione serve il permesso dell'artista oppure va sostituita con una foto propria.
