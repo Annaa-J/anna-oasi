@@ -13,7 +13,7 @@
    creatura: quella orizzontale è hip, quella verticale è xc. */
 const DEBUG=location.hash==='#regola';
 const CARTELLA_CREATURE='assets/mostrini/';
-const MOSTRO_BASE={hip:.62,xc:.5,sz:.13}, TRIAN_BASE={hip:.7,xc:.5,sz:.15,dir:1}, FATINA_BASE={sz:.07,fps:8,blend:.5};
+const MOSTRO_BASE={hip:.62,xc:.5,sz:.13}, TRIAN_BASE={hip:.7,xc:.5,sz:.15,dir:1}, FATINA_BASE={sz:.07,fps:12,blend:.5};
 const MOSTRI_DATI={   // mostroN.png
   1:{hip:.521,xc:.514,sz:.12},
   2:{hip:.672,xc:.574,sz:.125},
