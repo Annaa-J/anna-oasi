@@ -2,7 +2,7 @@
    (cornice e vetro fissi, paesaggio che scorre in loop) oppure un tuo video. */
 
 /* ---------- SCEGLI LO SFONDO DEL TRENO ---------- */
-const TRENO_MODO='animazione';                 // 'animazione' = quella dalla foto   |   'video' = il tuo video
+const TRENO_MODO='video';                 // 'animazione' = quella dalla foto   |   'video' = il tuo video
 const TRENO_VIDEO='assets/train/treno.mp4';    // il video (mp4 orizzontale, senza audio va benissimo)
 const DISSOLVENZA_VIDEO=1.5;                   // secondi in cui la fine del video si sfuma nell’inizio, per farlo sembrare continuo
 const ZOOM_VIDEO=1.15;                         // zoom prima di scendere: 1 = nessuno; metti 1.5 se nel video si vede la cornice del finestrino da tagliare
