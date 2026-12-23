@@ -12,8 +12,8 @@ uniform sampler2D tx;uniform vec2 res,m;uniform vec4 rp[24];uniform float hv;var
 void main(){
  vec2 a=vec2(res.x/res.y,1.),d=vec2(0.);float l=0.;
  for(int i=0;i<24;i++){float g=rp[i].z;
-  if(g<5.){vec2 v=(uv-rp[i].xy)*a;float r=length(v),s=rp[i].w,f=g*.19*s+.01;
-   float e=exp(-pow((r-f)*14./(1.+g*.6),2.))*exp(-g*.75),w=sin((r-f)*60./(1.+g*.3));
+  if(g<3.5){vec2 v=(uv-rp[i].xy)*a;float r=length(v),s=rp[i].w,f=g*.133*s+.01;
+   float e=exp(-pow((r-f)*14./(1.+g*.6),2.))*exp(-g*1.1),w=sin((r-f)*60./(1.+g*.3));
    d+=normalize(v+.0001)*w*e*.012*s;l+=w*e*s;}}
  vec3 c=texture2D(tx,uv+d/a).rgb+l*.09*vec3(1.,.92,.65);
  float h=length((uv-m)*a);

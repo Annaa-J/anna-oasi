@@ -132,15 +132,19 @@ const PHd={
  hop(c,s,t,e){const g=c.createRadialGradient(0,-s*.6,0,0,-s*.5,s*.5);g.addColorStop(0,'#ffe3ef');g.addColorStop(1,'#e79ac0');c.fillStyle=g;c.strokeStyle='#e79ac0';c.lineWidth=s*.05;for(let i=0;i<18;i++){const a=i/18*6.283;c.beginPath();c.moveTo(Math.cos(a)*s*.45,-s*.5+Math.sin(a)*s*.45);c.lineTo(Math.cos(a)*s*.57,-s*.5+Math.sin(a)*s*.57);c.stroke()}c.beginPath();c.arc(0,-s*.5,s*.5,0,7);c.fill();c.fillStyle='#4a2338';[-1,1].forEach(d=>{c.beginPath();c.arc(d*s*.15,-s*.55,s*.05,0,7);c.fill()})}};
 function drawC(c){
   const k=cl((t-openT-1.2-c.k*.3)/1.2);if(k<=0)return;
-  const s=c.sz*H,q=(c.type==='hop'?.07:.12)*c.sp;let px,py,dir=1,sx=1,sy=1;
-  if(c.type==='wing'){const u=t*c.sp*.5+c.ph;px=W*(.2+.6*((c.k*.37)%1))+Math.sin(u)*W*.14;py=H*(.18+.25*((c.k*.53)%1))+Math.sin(u*2)*H*.06;dir=Math.cos(u)>0?1:-1}
+  const s=c.sz*H,q=(c.type==='hop'?.07:.12)*c.sp;let px,py,dir=1,sx=1,sy=1,al=1;
+  if(c.type==='wing'){const u=t*c.sp*.5+c.ph,far=.5-.5*Math.cos(t*.3*c.sp+c.ph);px=W*(.2+.6*((c.k*.37)%1))+Math.sin(u)*W*.14;py=s*1.15+H*(.05+.3*((c.k*.53)%1))+Math.sin(u*2)*H*.06;dir=Math.cos(u)>0?1:-1;sx=sy=1-.07*far;al=1-.15*far}
   else{const m=(t*q+c.ph)%2,p=m<1?m:2-m;px=W*(.08+.84*p);dir=m<1?1:-1;
     if(c.type==='walk')py=H*.93-Math.abs(Math.sin(t*9+c.ph))*s*.08;
     else{const h=Math.abs(Math.sin(t*2.6+c.ph)),g=1-Math.min(1,h*4);py=H*.91-h*s*1.6;sx=1+.2*g;sy=1-.25*g}}
-  x.save();x.globalAlpha=k;x.translate(px+mx*44*D,py+my*26*D);x.scale(dir*sx,sy);
+  x.save();x.globalAlpha=k*al;x.translate(px+mx*44*D,py+my*26*D);x.scale(dir*sx,sy);
   if(c.img&&c.img.naturalWidth){const im=quadroFatina(c),w=s*im.width/im.height;x.drawImage(im,-w/2,-s,w,s)}else PHd[c.type](x,s,t,c);
   x.restore();
 }
 
 function stepCreatures(dt){hop.forEach(c=>stepH(c,dt));wk.forEach(c=>stepW(c,dt))}
-function drawCreatures(){cr.forEach(drawC);hop.concat(wk).sort((a,b)=>a.gy-b.gy).forEach(c=>c.walk?drawW(c):drawH(c))}
+function drawCreatures(){
+  const sv=x;x=xo;   // gli esserini si disegnano su uno schermo separato: le onde del cursore non li deformano
+  cr.forEach(drawC);hop.concat(wk).sort((a,b)=>a.gy-b.gy).forEach(c=>c.walk?drawW(c):drawH(c));
+  x=sv;
+}
