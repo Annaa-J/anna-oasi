@@ -10,10 +10,10 @@ function composeTrain(){
   L2.globalCompositeOperation='destination-in';L2.drawImage(IM.mask,0,0);
   T2.drawImage(IM.train,0,0);T2.drawImage(lc,0,0);
 }
-function drawTrain(tt,z){
+function drawTrain(tt,z,al=1){
   const s=W/H>=1.2?W/PW:H/PH,gw=PW*s,gh=PH*s,px=(W-gw)/2,py=(H-gh)/2;
   composeTrain();
-  x.save();x.translate(tt,0);x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2,-H/2);
+  x.save();x.globalAlpha=al;x.translate(tt,0);x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2,-H/2);
   x.fillStyle=BT;x.fillRect(-W*2,-H*2,W*5,H*2+py);x.fillStyle=BB;x.fillRect(-W*2,py+gh,W*5,H*2);
   x.drawImage(tc,px,py,gw,gh);x.restore();
 }
