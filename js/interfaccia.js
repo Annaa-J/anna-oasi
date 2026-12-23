@@ -22,9 +22,9 @@ function closeP(){cur=0;$('#panel').classList.remove('show')}
 function chiudiTutto(){closeP();SECTIONS.forEach(s=>s.close&&s.close())}
 $('#panel').addEventListener('click',e=>{if(e.target.id==='panel')closeP()});
 function descend(k){
-  if(state!=='train')return;state='oasis';ts=t;openT=t+4.6;$('#intro').classList.add('leave');
-  tm.push(setTimeout(()=>document.body.classList.add('open'),4600));
-  if(k!=='oasi')tm.push(setTimeout(()=>openSec(k),6200));
+  if(state!=='train')return;state='oasis';ts=t;openT=t+3.4;$('#intro').classList.add('leave');
+  tm.push(setTimeout(()=>document.body.classList.add('open'),3400));
+  if(k!=='oasi')tm.push(setTimeout(()=>openSec(k),5000));
 }
 function board(){
   if(state!=='oasis')return;tm.forEach(clearTimeout);tm=[];chiudiTutto();
