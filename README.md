@@ -4,7 +4,7 @@ Sito interattivo: si parte dal finestrino di un treno in corsa, si sceglie dove 
 
 ## Cosa fa il sito
 
-- **Il treno** – la foto del finestrino: cornice e vetro (graffi e riflessi) restano fissi, il paesaggio scorre da sinistra a destra in loop. Si sceglie la fermata: *L'oasi* (tutto insieme) oppure direttamente una sezione.
+- **Il treno** – la foto del finestrino: cornice e vetro (graffi e riflessi) restano fissi, il paesaggio scorre da sinistra a destra in loop. In alternativa, un tuo video (`assets/train/treno.mp4`): si ripete in loop con la fine sfumata nell'inizio, così sembra continuo. Si sceglie in cima a `js/treno.js` (`TRENO_MODO`). Si sceglie la fermata: *L'oasi* (tutto insieme) oppure direttamente una sezione.
 - **La discesa** – zoom che taglia la cornice, poi l'oasi appare in dissolvenza dietro il vetro mentre il treno rallenta e si ferma. Con *Risali sul treno* si torna indietro (dissolvenza inversa, poi lo zoom si allarga fino a rivedere la cornice).
 - **L'oasi** – sfondo fotografico, puntini di luce, disegni a livelli che si dispiegano come carta (`MY_LAYERS`), icone luminose che aprono le sezioni.
 - **Il cursore** – un'aureola di luce che segue il mouse e crea onde che deformano lo sfondo (non le creature, che stanno su uno schermo separato). Le onde nascono piccole, si allargano un poco e si dissolvono.
@@ -45,6 +45,8 @@ assets/
 
 **Sfondo dell'oasi** – metti i file in `assets/oasi/` (`oasi1.jpg`, `oasi2.jpg`, ...) e in `js/configurazione.js` cambia la riga `const SFONDO_OASI='oasi1.jpg';` con il nome del file da usare.
 
+**Video del treno** – metti il tuo mp4 orizzontale in `assets/train/` con il nome `treno.mp4` (o cambia `TRENO_VIDEO`), poi in cima a `js/treno.js` scrivi `const TRENO_MODO='video';`. Per tornare all'animazione dalla foto scrivi `'animazione'`. Si regolano anche `DISSOLVENZA_VIDEO` (secondi di sfumatura tra fine e inizio) e `ZOOM_VIDEO` (zoom prima di scendere: 1 = nessuno, 1.5 se nel video si vede la cornice del finestrino). Se il video non si trova o non parte, il sito usa da solo l'animazione. Il treno che rallenta e si ferma rallenta anche il video.
+
 **Creature** – in `assets/mostrini/`, PNG con sfondo trasparente, numerati di seguito senza buchi:
 
 - `mostro1.png`, `mostro2.png`, ... batuffolini che saltellano
@@ -71,7 +73,8 @@ Il sito li trova da solo. In `js/creature.js` ci sono le tabelle (`MOSTRI_DATI`,
 | onda del click | `js/puntatore.js`, il numero in `ripple(mu[0],mu[1],1.0)` |
 | durata dissolvenza treno/oasi e zoom | `js/principale.js`, funzione `TS` (i secondi) |
 | altezza delle fatine, profondità | `js/creature.js`, funzione `drawC`, riga con `if(c.type==='wing')` |
-| velocità del paesaggio dal treno | `js/principale.js`, `scr+=dt*T.sp*70` (70 = velocità) |
+| velocità del paesaggio dal treno | `js/principale.js`, `scr+=dt*T.sp*70` (70 = velocità; vale per l'animazione, non per il video) |
+| scegliere video o animazione | `js/treno.js`, in cima (`TRENO_MODO`) |
 
 ## Pubblicare
 
