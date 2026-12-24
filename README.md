@@ -25,6 +25,7 @@ js/
   treno.js                  scena del finestrino (vetro fisso + paesaggio che scorre)
   oasi.js                   sfondo dell'oasi, disegni che si dispiegano, puntini di luce
   creature.js               batuffolini, triangolini, fatine
+  rami.js                   rami e foglie animati che scendono dall'alto (destra e, specchiati, sinistra)
   sezioni/
     registro.js             elenco delle sezioni
     scrittura.js            L'albero di carta
@@ -37,6 +38,7 @@ js/
 assets/
   train/                    finestrino: la foto, il paesaggio che scorre, i riflessi fissi, la maschera del vetro
   oasi/                     sfondi dell'oasi: oasi1.jpg, oasi2.jpg, ...
+  rami/                     ramo1.png... e foglie1.png... (frame dei rami e delle foglie)
   mostrini/                 mostro1.png...  trian1.png...  fatina1.png...  (e i disegni extra delle fatine)
   disegni/ specchio/ arte/ viaggi/ scrittura/     cartelle per i tuoi file
 ```
@@ -56,6 +58,8 @@ assets/
 Il sito li trova da solo. In `js/creature.js` ci sono le tabelle (`MOSTRI_DATI`, `TRIAN_DATI`, `FATINE_DATI`) con `sz` (grandezza), `hip` (da che altezza partono le gambe), `xc` (dove si dividono le gambe), `dir` (direzione dei triangolini). Per vedere le linee guida delle gambe apri il sito con `#regola` in fondo all'indirizzo (le due linee verdi su ogni creatura).
 
 **Fatine con più disegni (ali che si muovono)** – oltre a `fatina2.png` aggiungi `fatina2_2.png`, `fatina2_3.png`, `fatina2_4.png`, ... (stessa tela, corpo nello stesso punto, cambiano solo ali/braccia/gambe). Vengono mostrati avanti e indietro (1, 2, 3, 4, 3, 2...) con dissolvenza. In `FATINA_BASE` (o in `FATINE_DATI` per una sola fatina) si regolano `fps` (quanti disegni al secondo) e `blend` (0 = cambio netto, 1 = sempre in dissolvenza).
+
+**Rami e foglie** – in `assets/rami/` metti `ramo1.png`, `ramo1_2.png` … `ramo1_6.png` e `foglie1.png`, `foglie1_2.png` … `foglie1_6.png` (stessa tela per rami e foglie, così si sovrappongono esattamente). Compaiono in alto a destra e, specchiati, in alto a sinistra, scendendo dall'alto quando arrivi nell'oasi. I disegni vanno in ciclo (1, 2, 3, 4, 5, 6, 1, 2...) con dissolvenza, mai avanti e indietro. In cima a `js/rami.js` si regolano `RAMI_LARGHEZZA` (grandezza), `RAMI_FPS` (velocità), `RAMI_BLEND` (dissolvenza) e `RAMI_SFASAMENTO_SX` (ritardo del lato sinistro).
 
 **Disegni a livelli** (si dispiegano come carta) – PNG in `assets/disegni/` e una riga in `MY_LAYERS` (`js/configurazione.js`):
 
