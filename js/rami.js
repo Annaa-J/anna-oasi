@@ -1,16 +1,20 @@
 /* RAMI – i rami intricati con le foglie che scendono dall’alto, a destra e (specchiati) a sinistra.
    Disegni in assets/rami/ (se non ci sono lì, il sito guarda anche in assets/mostrini/):
-     ramo1.png, ramo1_2.png, … ramo1_6.png      = i rami
+     ramo1.png, ramo1_2.png, … ramo1_6.png       = i rami
      foglie1.png, foglie1_2.png, … foglie1_6.png = le foglie (stessa tela dei rami: si sovrappongono esattamente)
-   I disegni vanno in ciclo 1,2,3,4,5,6,1,2… (mai avanti e indietro, così le foglie non risalgono). */
+   Rami e foglie hanno ognuno la sua velocità. I disegni vanno in ciclo 1,2,3,4,5,6,1,2… (mai avanti e indietro,
+   così le foglie non risalgono). */
 const CARTELLE_RAMI=['assets/rami/','assets/mostrini/'];
-const RAMI_LARGHEZZA=.32;       // larghezza di ogni gruppo di rami (0–1 della larghezza dello schermo)
-const RAMI_FPS=5;               // quanti disegni al secondo (5 = un giro completo di 6 disegni in poco più di un secondo)
+const RAMI_LARGHEZZA=.25;       // larghezza di ogni gruppo di rami (0–1 della larghezza dello schermo)
+const RAMI_FPS=3;               // disegni al secondo dei RAMI
+const FOGLIE_FPS=6;             // disegni al secondo delle FOGLIE
 const RAMI_BLEND=.5;            // dissolvenza tra un disegno e il successivo: 0 = cambio netto, 1 = sempre in dissolvenza
 const RAMI_SFASAMENTO_SX=0;     // di quanti disegni è in ritardo il lato sinistro (0 = specchio perfetto del destro)
+const RAMI_GIU=.03;             // spostamento verso il basso (0–1 dell’altezza dello schermo; 0 = attaccati al bordo alto)
+const RAMI_CENTRO=.02;          // spostamento verso il centro (0–1 della larghezza dello schermo)
 
-const rami={comb:[],pronti:false};
-const rc=document.createElement('canvas'),rx=rc.getContext('2d');
+const rami={ram:[],fog:[],pronti:false};
+const rc=[document.createElement('canvas'),document.createElement('canvas')],rx=rc.map(c=>c.getContext('2d'));
 function framesRami(prefisso,cartella,fine){          // carica prefisso.png, prefisso_2.png, prefisso_3.png… fino al primo che manca
   const lista=[];let q=1;
   (function prossimo(){
@@ -28,34 +32,33 @@ function cercaRami(cartelle){
 }
 function avviaRami(cartella){
   framesRami('ramo1',cartella,R1=>framesRami('foglie1',cartella,F1=>{
-    const N=F1.length?Math.min(R1.length,F1.length):R1.length;
-    console.log('Rami: '+R1.length+' disegni di rami e '+F1.length+' di foglie in '+cartella+' (uso '+N+')');
-    for(let i=0;i<N;i++){                              // ogni disegno = rami + foglie nello stesso punto
-      const a=R1[i],sc2=Math.min(1,1100/Math.max(a.width,a.height)),c=document.createElement('canvas');
-      c.width=Math.round(a.width*sc2);c.height=Math.round(a.height*sc2);const g=c.getContext('2d');
-      g.drawImage(a,0,0,c.width,c.height);if(F1[i])g.drawImage(F1[i],0,0,c.width,c.height);
-      rami.comb.push(c);
-    }
-    rami.pronti=N>0;
+    console.log('Rami: '+R1.length+' disegni di rami e '+F1.length+' di foglie in '+cartella);
+    if(!R1.length)return;
+    const sc2=Math.min(1,1100/Math.max(R1[0].width,R1[0].height)),cw=Math.round(R1[0].width*sc2),ch=Math.round(R1[0].height*sc2);
+    const ridotta=im=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(im,0,0,cw,ch);return c};   // tutti alla stessa misura, così combaciano
+    rami.ram=R1.map(ridotta);rami.fog=F1.map(ridotta);rami.pronti=true;
   }));
 }
 cercaRami(CARTELLE_RAMI);
-function quadroRami(off){       // sceglie il disegno da mostrare ora, sempre in ciclo avanti
-  const N=rami.comb.length;if(N<2)return rami.comb[0];
-  const p=(((t*RAMI_FPS+off)%N)+N)%N,st=Math.floor(p),f=p-st,k=RAMI_BLEND>0?cl((f-(1-RAMI_BLEND))/RAMI_BLEND):0,a=rami.comb[st];
+function quadroRami(lista,fps,off,ix){       // sceglie il disegno da mostrare ora, sempre in ciclo avanti
+  const N=lista.length;if(N<2)return lista[0];
+  const p=(((t*fps+off)%N)+N)%N,st=Math.floor(p),f=p-st,k=RAMI_BLEND>0?cl((f-(1-RAMI_BLEND))/RAMI_BLEND):0,a=lista[st];
   if(k<=0)return a;
-  const b=rami.comb[(st+1)%N];rc.width=a.width;rc.height=a.height;rx.globalCompositeOperation='lighter';
-  rx.globalAlpha=1-k;rx.drawImage(a,0,0);rx.globalAlpha=k;rx.drawImage(b,0,0,a.width,a.height);
-  return rc;
+  const b=lista[(st+1)%N],c=rc[ix],g=rx[ix];c.width=a.width;c.height=a.height;g.globalCompositeOperation='lighter';
+  g.globalAlpha=1-k;g.drawImage(a,0,0);g.globalAlpha=k;g.drawImage(b,0,0);
+  return c;
 }
 function drawRami(){
   if(!rami.pronti)return;
   const k0=cl((t-openT-.2)/2.4);if(k0<=0)return;
-  const ent=ez(k0),dw=RAMI_LARGHEZZA*W,mxs=mx*30*D,mys=my*18*D;
-  const im=quadroRami(0),dh=dw*im.height/im.width,y0=-30*D+mys-(1-ent)*dh*.4;     // scendono dall’alto mentre compaiono
+  const ent=ez(k0),dw=RAMI_LARGHEZZA*W,dh=dw*rami.ram[0].height/rami.ram[0].width,cx=RAMI_CENTRO*W,
+    y0=-30*D+RAMI_GIU*H+my*18*D-(1-ent)*dh*.4,mxs=mx*30*D;      // scendono dall’alto mentre compaiono
   x.save();x.globalAlpha=ent;
-  x.drawImage(im,W-dw+40*D+mxs,y0,dw,dh);                                          // in alto a destra
-  const im2=quadroRami(RAMI_SFASAMENTO_SX);
-  x.translate(dw-40*D+mxs,y0);x.scale(-1,1);x.drawImage(im2,0,0,dw,dh);              // in alto a sinistra, specchiato
+  [[rami.ram,RAMI_FPS,0],[rami.fog,FOGLIE_FPS,1]].forEach(([lista,fps,ix])=>{        // prima i rami, poi le foglie sopra
+    if(!lista.length)return;
+    x.drawImage(quadroRami(lista,fps,0,ix),W-dw+40*D-cx+mxs,y0,dw,dh);                // in alto a destra
+    x.save();x.translate(dw-40*D+cx+mxs,y0);x.scale(-1,1);                            // in alto a sinistra, specchiato
+    x.drawImage(quadroRami(lista,fps,RAMI_SFASAMENTO_SX,ix),0,0,dw,dh);x.restore();
+  });
   x.restore();
 }
