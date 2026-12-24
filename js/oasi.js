@@ -18,5 +18,6 @@ function drawOasis(tx){
   motes.forEach(m=>{x.globalAlpha=.35+.65*Math.sin(t*m.s*3+m.p)**2;const px=m.x*W+Math.sin(t*m.s+m.p)*30*D+mx*10*D,py=((m.y-t*.012*m.s+9)%1)*H,z=(4+5*m.r)*D;x.drawImage(glow,px-z/2,py-z/2,z,z)});x.globalAlpha=1;
   drawCreatures();
   stack.filter(i=>i.depth>=30).sort((a,b)=>a.depth-b.depth).forEach(drawItem);
+  if(typeof drawRami==='function')drawRami();   // rami e foglie in primo piano (js/rami.js)
   x.restore();
 }
